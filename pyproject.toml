@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "routewise-ai"
+version = "1.0.0"
+description = "LLM cost-quality router: prompt classification (type/complexity/risk, Urdu and Roman-Urdu aware) routing to model tiers under budget/latency constraints, evaluated vs always-premium and always-cheap baselines (synthetic workload)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+dependencies = ["Pillow>=10.0"]
+
+[project.scripts]
+routewise = "routewise.cli:main"
+
+[tool.setuptools]
+packages = ["routewise"]
