@@ -1,0 +1,34 @@
+{
+  "tier": "standard",
+  "classification": {
+    "task_type": "qa_chat",
+    "language": "roman_urdu",
+    "language_evidence": {
+      "language": "roman_urdu",
+      "urdu_script_chars": 0,
+      "roman_urdu_hits": 7,
+      "words": 11
+    },
+    "complexity": 0.0,
+    "complexity_reasons": [],
+    "risk_level": "normal",
+    "risk_domains": [],
+    "words": 11
+  },
+  "in_tokens_est": 18,
+  "out_tokens_est": 220,
+  "predicted_quality": 0.8276,
+  "estimated_difficulty": 0.18,
+  "quality_bar": 0.81,
+  "cost_usd": 0.000898,
+  "latency_ms_est": 2770,
+  "escalated": false,
+  "human_review": false,
+  "budget_pressure": 0.0,
+  "cap_breach": false,
+  "reasons": [
+    "classified qa_chat / roman_urdu / complexity 0.00 / risk normal",
+    "cheap rejected: predicted quality 0.62 vs bar 0.81",
+    "standard is cheapest tier meeting quality bar 0.81 (predicted 0.83), latency 2770 ms within SLO"
+  ]
+}

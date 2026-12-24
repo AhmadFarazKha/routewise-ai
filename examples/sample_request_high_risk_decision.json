@@ -1,0 +1,38 @@
+{
+  "tier": "premium",
+  "classification": {
+    "task_type": "qa_chat",
+    "language": "english",
+    "language_evidence": {
+      "language": "english",
+      "urdu_script_chars": 0,
+      "roman_urdu_hits": 0,
+      "words": 19
+    },
+    "complexity": 0.15,
+    "complexity_reasons": [
+      "hard-domain terms"
+    ],
+    "risk_level": "high",
+    "risk_domains": [
+      "medical"
+    ],
+    "words": 19
+  },
+  "in_tokens_est": 25,
+  "out_tokens_est": 220,
+  "predicted_quality": 0.9211,
+  "estimated_difficulty": 0.277,
+  "quality_bar": 0.9,
+  "cost_usd": 0.004525,
+  "latency_ms_est": 4780,
+  "escalated": true,
+  "human_review": true,
+  "budget_pressure": 0.0,
+  "cap_breach": false,
+  "reasons": [
+    "classified qa_chat / english / complexity 0.15 / risk high",
+    "complexity: hard-domain terms",
+    "HIGH RISK (medical): escalated to premium + human review; budget rules do not apply"
+  ]
+}
