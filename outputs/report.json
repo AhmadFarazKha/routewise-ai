@@ -1,0 +1,188 @@
+{
+  "project": "RouteWise AI",
+  "data": "SYNTHETIC seeded workload (no real user prompts); tier cost/capability parameters are published assumptions in routewise/tiers.py, not vendor benchmarks",
+  "seed": 20261224,
+  "workload_requests": 600,
+  "daily_budget_usd": 1.5,
+  "strategies": {
+    "routewise": {
+      "requests": 600,
+      "total_cost_usd": 1.1827,
+      "mean_cost_usd": 0.001971,
+      "mean_quality": 0.8247,
+      "success_rate": 0.8667,
+      "p50_latency_ms": 2654.5,
+      "p95_latency_ms": 7326,
+      "budget_violations": 0,
+      "over_budget_usd": 0.0
+    },
+    "always_premium": {
+      "requests": 600,
+      "total_cost_usd": 2.7684,
+      "mean_cost_usd": 0.004614,
+      "mean_quality": 0.877,
+      "success_rate": 0.9567,
+      "p50_latency_ms": 4476.0,
+      "p95_latency_ms": 9036,
+      "budget_violations": 1,
+      "over_budget_usd": 1.2684
+    },
+    "always_cheap": {
+      "requests": 600,
+      "total_cost_usd": 0.0831,
+      "mean_cost_usd": 0.000138,
+      "mean_quality": 0.6145,
+      "success_rate": 0.295,
+      "p50_latency_ms": 1404.0,
+      "p95_latency_ms": 2844,
+      "budget_violations": 0,
+      "over_budget_usd": 0.0
+    },
+    "always_standard": {
+      "requests": 600,
+      "total_cost_usd": 0.5537,
+      "mean_cost_usd": 0.000923,
+      "mean_quality": 0.8228,
+      "success_rate": 0.795,
+      "p50_latency_ms": 2594.0,
+      "p95_latency_ms": 5234,
+      "budget_violations": 0,
+      "over_budget_usd": 0.0
+    }
+  },
+  "comparison": {
+    "cost_saved_vs_premium_pct": 57.28,
+    "quality_retained_vs_premium_pct": 94.04,
+    "success_rate_delta_vs_premium_pp": -9.0,
+    "cost_multiple_vs_cheap": 14.23
+  },
+  "routing_distribution": {
+    "standard": 348,
+    "premium": 155,
+    "cheap": 97
+  },
+  "escalations": 116,
+  "human_review": 36,
+  "cap_breaches": 4,
+  "high_risk": {
+    "requests": 36,
+    "routed_premium": 36,
+    "coverage_pct": 100.0
+  },
+  "per_language": {
+    "english": {
+      "requests": 373,
+      "routewise_quality": 0.8385,
+      "always_cheap_quality": 0.6825,
+      "tiers": {
+        "standard": 186,
+        "cheap": 97,
+        "premium": 90
+      }
+    },
+    "roman_urdu": {
+      "requests": 131,
+      "routewise_quality": 0.8089,
+      "always_cheap_quality": 0.4974,
+      "tiers": {
+        "premium": 58,
+        "standard": 73
+      }
+    },
+    "urdu_script": {
+      "requests": 96,
+      "routewise_quality": 0.7928,
+      "always_cheap_quality": 0.5102,
+      "tiers": {
+        "standard": 89,
+        "premium": 7
+      }
+    }
+  },
+  "classifier_accuracy": {
+    "task_type": 0.955,
+    "language": 1.0,
+    "risk": 1.0
+  },
+  "sample_decisions": [
+    {
+      "request_id": "REQ-0000",
+      "text": "Explain how photosynthesis works for a school student, with an example.",
+      "tier": "standard",
+      "cost_usd": 0.001074,
+      "predicted_quality": 0.9076,
+      "reasons": [
+        "classified qa_chat / english / complexity 0.00 / risk normal",
+        "cheap rejected: predicted quality 0.80 vs bar 0.80",
+        "standard is cheapest tier meeting quality bar 0.80 (predicted 0.91), latency 3265 ms within SLO"
+      ]
+    },
+    {
+      "request_id": "REQ-0001",
+      "text": "Is jumlay ka tarjuma english mein karo: mera dost kal Lahore jayega aur wahan kaam karega.",
+      "tier": "premium",
+      "cost_usd": 0.001595,
+      "predicted_quality": 0.8876,
+      "reasons": [
+        "classified translation / roman_urdu / complexity 0.00 / risk normal",
+        "cheap rejected: predicted quality 0.55 vs bar 0.83",
+        "standard rejected: predicted quality 0.80 vs bar 0.83",
+        "premium is cheapest tier meeting quality bar 0.83 (predicted 0.89), latency 1987 ms within SLO"
+      ]
+    },
+    {
+      "request_id": "REQ-0019",
+      "text": "Fix this Python bug: def total(xs): return sum(xs)/len(xs) crashes on empty list. Show the corrected code.",
+      "tier": "premium",
+      "cost_usd": 0.006865,
+      "predicted_quality": 0.8724,
+      "reasons": [
+        "classified code / english / complexity 0.00 / risk normal",
+        "cheap rejected: predicted quality 0.58 vs bar 0.82",
+        "standard rejected: predicted quality 0.82 vs bar 0.82",
+        "premium rejected: predicted quality 0.87 vs bar 0.82, latency 7022 ms over SLO",
+        "no tier meets the bar: premium chosen as best available (escalation)"
+      ]
+    },
+    {
+      "request_id": "REQ-0020",
+      "text": "Yeh Python code kaam nahi kar raha, bug batao aur theek kar ke do: for i in range(10) print(i)",
+      "tier": "premium",
+      "cost_usd": 0.00594,
+      "predicted_quality": 0.8424,
+      "reasons": [
+        "classified code / roman_urdu / complexity 0.00 / risk normal",
+        "cheap rejected: predicted quality 0.40 vs bar 0.83",
+        "standard rejected: predicted quality 0.74 vs bar 0.83",
+        "premium rejected: predicted quality 0.84 vs bar 0.83, latency 6091 ms over SLO",
+        "no tier meets the bar: premium chosen as best available (escalation)"
+      ]
+    },
+    {
+      "request_id": "REQ-0001",
+      "text": "Is jumlay ka tarjuma english mein karo: mera dost kal Lahore jayega aur wahan kaam karega.",
+      "tier": "premium",
+      "cost_usd": 0.001595,
+      "predicted_quality": 0.8876,
+      "reasons": [
+        "classified translation / roman_urdu / complexity 0.00 / risk normal",
+        "cheap rejected: predicted quality 0.55 vs bar 0.83",
+        "standard rejected: predicted quality 0.80 vs bar 0.83",
+        "premium is cheapest tier meeting quality bar 0.83 (predicted 0.89), latency 1987 ms within SLO"
+      ]
+    },
+    {
+      "request_id": "REQ-0002",
+      "text": "Mera account band ho gaya hai aur password reset nahi ho raha, madad karo.",
+      "tier": "standard",
+      "cost_usd": 0.000863,
+      "predicted_quality": 0.8294,
+      "reasons": [
+        "classified support / roman_urdu / complexity 0.00 / risk normal",
+        "cheap rejected: predicted quality 0.63 vs bar 0.81",
+        "standard is cheapest tier meeting quality bar 0.81 (predicted 0.83), latency 2660 ms within SLO"
+      ]
+    }
+  ],
+  "routing_latency_ms_per_request": 0.075
+}
